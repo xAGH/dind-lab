@@ -1,0 +1,159 @@
+{#
+  Partial: solo el <tbody> + OOB swaps para HTMX.
+  El <tbody> va PRIMERO. OOB swap de elementos fuera de <table> rompería
+  el parser si se pusieran antes del contenido principal.
+#}
+
+<tbody id="sessions-body">
+{% for s in sessions %}
+<tr>
+  <td class="cell-check">
+    <input type="checkbox" class="row-check" value="{{ s.slug }}"
+           aria-label="Seleccionar {{ s.slug }}">
+  </td>
+  <td class="cell-slug"><code>{{ s.slug }}</code></td>
+
+  <td class="cell-status">
+    <span class="badge badge-{{ s.status }}{% if s.status == 'running' and s.health == 'unhealthy' %} badge-running-unhealthy{% endif %}"
+          {% if s.health != 'none' %}title="healthcheck: {{ s.health }}"{% endif %}>
+      <span class="dot" aria-hidden="true"></span>{{ s.status }}
+    </span>
+  </td>
+
+  <td class="cell-url">
+    {% if s.status == 'running' %}
+      <a class="session-link" href="{{ s.url }}" target="_blank" rel="noopener">
+        /s/{{ s.slug }}/
+        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+             stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 9L9 2M5 2h4v4"/>
+        </svg>
+      </a>
+    {% else %}
+      <span class="cell-muted">—</span>
+    {% endif %}
+  </td>
+
+  <td class="cell-mono">{{ s.user }}</td>
+
+  <td class="cell-pass">
+    <div>
+      <span class="cell-mono pass-text" data-pass="{{ s.password }}">••••••••</span>
+      <button class="copy-btn"
+              title="Copiar contraseña"
+              aria-label="Copiar contraseña de {{ s.slug }}"
+              data-pass="{{ s.password }}">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"
+             stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4.5" y="4.5" width="7" height="7" rx="1"/>
+          <path d="M3 8.5H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5a1 1 0 0 1 1 1v1"/>
+        </svg>
+      </button>
+      <button class="reveal-btn"
+              title="Mostrar contraseña"
+              aria-label="Mostrar contraseña de {{ s.slug }}">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"
+             stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 6.5C1 6.5 3 2.5 6.5 2.5S12 6.5 12 6.5 10 10.5 6.5 10.5 1 6.5 1 6.5z"/>
+          <circle cx="6.5" cy="6.5" r="1.75"/>
+        </svg>
+      </button>
+    </div>
+  </td>
+
+  <td class="cell-actions">
+    <div>
+      {% if s.status != 'running' %}
+      <button class="icon-btn icon-btn-success"
+              title="Activar"
+              aria-label="Activar {{ s.slug }}"
+              hx-post="/sessions/{{ s.slug }}/start"
+              hx-target="#sessions-body"
+              hx-swap="outerHTML">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+          <path d="M2.5 2.5l7 3.5-7 3.5V2.5z"/>
+        </svg>
+      </button>
+      {% endif %}
+
+      {% if s.status == 'running' %}
+      <button class="icon-btn icon-btn-info"
+              title="Reiniciar"
+              aria-label="Reiniciar {{ s.slug }}"
+              hx-post="/sessions/{{ s.slug }}/restart"
+              hx-target="#sessions-body"
+              hx-swap="outerHTML">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+             stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 6A4 4 0 1 1 8.5 2.8"/>
+          <path d="M8.5 1v2.5H11"/>
+        </svg>
+      </button>
+      <button class="icon-btn icon-btn-warning"
+              title="Desactivar (conserva datos)"
+              aria-label="Desactivar {{ s.slug }}"
+              hx-post="/sessions/{{ s.slug }}/stop"
+              hx-target="#sessions-body"
+              hx-swap="outerHTML">
+        <svg width="11" height="11" viewBox="0 0 11 11" fill="currentColor" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="8" height="8" rx="1"/>
+        </svg>
+      </button>
+      {% endif %}
+
+      <button class="icon-btn icon-btn-danger"
+              title="Eliminar (irreversible)"
+              aria-label="Eliminar {{ s.slug }}"
+              hx-delete="/sessions/{{ s.slug }}"
+              hx-target="#sessions-body"
+              hx-swap="outerHTML"
+              hx-confirm="¿Eliminar la sesión '{{ s.slug }}'? Esta acción no se puede deshacer.">
+        <svg width="12" height="13" viewBox="0 0 12 13" fill="none"
+             stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 3h10M4 3V1.5h4V3M2 3l.75 8h6.5L10 3M5 6v3M7 6v3"/>
+        </svg>
+      </button>
+    </div>
+  </td>
+</tr>
+{% else %}
+<tr>
+  <td colspan="7" class="empty-cell">
+    No hay sesiones. Crea una con el formulario de arriba.
+  </td>
+</tr>
+{% endfor %}
+</tbody>
+
+{# OOB: actualiza el contador del header sin recargar la página #}
+<span id="session-count" hx-swap-oob="true">
+  {{ sessions|length }} sesión{{ '' if sessions|length == 1 else 'es' }}
+</span>
+
+{# OOB: notificación de acción (solo cuando viene de una operación, no del polling) #}
+{% if message %}
+<div id="notifications" hx-swap-oob="true">
+  <div class="alert {{ 'alert-error' if error else 'alert-ok' }}">
+    {% if error %}
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true" style="flex-shrink:0">
+      <path d="M7.5 1a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM7 4.5h1v4H7v-4zm0 5.5h1v1H7v-1z"/>
+    </svg>
+    {% else %}
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true" style="flex-shrink:0">
+      <path d="M7.5 1a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM6 10.5L3.5 8l1-1L6 8.5l4.5-4.5 1 1L6 10.5z"/>
+    </svg>
+    {% endif %}
+    {{ message }}
+    {% if download_url %}
+    <a href="{{ download_url }}" download style="margin-left:auto; color:inherit; font-size:.78rem; white-space:nowrap; flex-shrink:0; opacity:.85">
+      ↓ CSV
+    </a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}

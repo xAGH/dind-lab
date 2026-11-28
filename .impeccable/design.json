@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T00:00:00Z",
+  "title": "Design System: dind-lab",
+  "extensions": {
+    "colorMeta": {
+      "bg":          { "role": "neutral",   "displayName": "Pizarra fondo",      "canonical": "#0f172a", "tonalRamp": ["#020408","#060c18","#0f172a","#1a2540","#263347","#334155","#475569","#64748b"] },
+      "surface":     { "role": "neutral",   "displayName": "Pizarra superficie", "canonical": "#1e293b", "tonalRamp": ["#060c18","#0f172a","#1e293b","#263347","#334155","#475569","#64748b","#94a3b8"] },
+      "surface-2":   { "role": "neutral",   "displayName": "Pizarra media",      "canonical": "#263347", "tonalRamp": ["#0f172a","#1e293b","#263347","#334155","#475569","#64748b","#94a3b8","#cbd5e1"] },
+      "border":      { "role": "neutral",   "displayName": "Borde pizarra",      "canonical": "#334155", "tonalRamp": ["#1e293b","#263347","#334155","#475569","#64748b","#94a3b8","#cbd5e1","#e2e8f0"] },
+      "primary":     { "role": "primary",   "displayName": "Azul operativo",     "canonical": "#3b82f6", "tonalRamp": ["#1e3a8a","#1d4ed8","#2563eb","#3b82f6","#60a5fa","#93c5fd","#bfdbfe","#dbeafe"] },
+      "primary-deep":{ "role": "primary",   "displayName": "Azul profundo",      "canonical": "#2563eb", "tonalRamp": ["#1e3a8a","#1d4ed8","#2563eb","#3b82f6","#60a5fa","#93c5fd","#bfdbfe","#dbeafe"] },
+      "ok-fg":       { "role": "secondary", "displayName": "Verde activo",       "canonical": "#4ade80", "tonalRamp": ["#14532d","#166534","#15803d","#16a34a","#22c55e","#4ade80","#86efac","#bbf7d0"] },
+      "warn-fg":     { "role": "tertiary",  "displayName": "Ámbar advertencia",  "canonical": "#fbbf24", "tonalRamp": ["#78350f","#92400e","#b45309","#d97706","#f59e0b","#fbbf24","#fcd34d","#fde68a"] },
+      "err-fg":      { "role": "tertiary",  "displayName": "Rojo peligro",       "canonical": "#fca5a5", "tonalRamp": ["#7f1d1d","#991b1b","#b91c1c","#dc2626","#ef4444","#f87171","#fca5a5","#fecaca"] },
+      "text":        { "role": "neutral",   "displayName": "Texto primario",     "canonical": "#f1f5f9", "tonalRamp": ["#64748b","#94a3b8","#cbd5e1","#e2e8f0","#f1f5f9","#f8fafc","#ffffff","#ffffff"] },
+      "text-2":      { "role": "neutral",   "displayName": "Texto secundario",   "canonical": "#cbd5e1", "tonalRamp": ["#475569","#64748b","#94a3b8","#cbd5e1","#e2e8f0","#f1f5f9","#f8fafc","#ffffff"] },
+      "muted":       { "role": "neutral",   "displayName": "Texto atenuado",     "canonical": "#94a3b8", "tonalRamp": ["#334155","#475569","#64748b","#94a3b8","#cbd5e1","#e2e8f0","#f1f5f9","#f8fafc"] }
+    },
+    "typographyMeta": {
+      "body":  { "displayName": "Body UI",        "purpose": "Texto de formularios, mensajes, contenido de tabla." },
+      "label": { "displayName": "Label/sección",  "purpose": "Labels de inputs, card titles en uppercase, encabezados de tabla." },
+      "mono":  { "displayName": "Datos técnicos", "purpose": "Slugs, contraseñas, rutas. Solo cuando el usuario debe leer con exactitud." }
+    },
+    "shadows": [
+      { "name": "shadow-s", "value": "0 1px 3px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.2)", "purpose": "Header sticky, elementos de bajo perfil." },
+      { "name": "shadow",   "value": "0 4px 14px rgba(0,0,0,.4), 0 1px 4px rgba(0,0,0,.2)",  "purpose": "Cards del dashboard." },
+      { "name": "shadow-l", "value": "0 12px 36px rgba(0,0,0,.5), 0 4px 12px rgba(0,0,0,.3)", "purpose": "Modales o overlays (reservado)." }
+    ],
+    "motion": [
+      { "name": "slide-in",  "value": "opacity 0 → 1, translateY -6px → 0, 0.18s ease-out", "purpose": "Entrada de notificaciones." },
+      { "name": "fade-out",  "value": "opacity → 0, max-height → 0, 0.3s ease-in con delay de 4s", "purpose": "Auto-ocultado de notificaciones." },
+      { "name": "pulse-dot", "value": "scale 1 → 1.4 → 1, 2.2s ease-in-out infinite", "purpose": "Punto animado en badge 'running'." },
+      { "name": "spin",      "value": "rotate 360deg, 0.65s linear infinite", "purpose": "Spinner de carga de tabla." }
+    ],
+    "breakpoints": [
+      { "name": "md",   "value": "860px", "purpose": "Oculta col-user y col-url; colapsa controls-grid a 1 columna." },
+      { "name": "sm",   "value": "540px", "purpose": "Oculta col-pass y .tagline." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal del formulario. Una por sección visible.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 13 13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M6.5 1v11M1 6.5h11\"/></svg> Crear sesión</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .9rem; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-size: .8125rem; font-weight: 500; cursor: pointer; transition: background .15s, transform .1s; white-space: nowrap; } .ds-btn-primary:hover { background: #1d4ed8; } .ds-btn-primary:active { transform: scale(.97); } .ds-btn-primary:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acciones auxiliares: Actualizar, Exportar, Salir.",
+      "html": "<button class=\"ds-btn-ghost ds-btn-sm\">Actualizar</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: .4rem; background: transparent; border: 1px solid #334155; color: #94a3b8; border-radius: 6px; font-size: .8125rem; font-weight: 500; cursor: pointer; transition: background .15s, color .15s, border-color .15s; white-space: nowrap; padding: .45rem .9rem; text-decoration: none; } .ds-btn-ghost:hover { background: #263347; color: #cbd5e1; border-color: #475569; } .ds-btn-ghost:active { transform: scale(.97); } .ds-btn-ghost:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; } .ds-btn-sm { padding: .3rem .65rem; font-size: .78rem; }"
+    },
+    {
+      "name": "Icon Button — Success",
+      "kind": "button",
+      "refersTo": "button-icon-success",
+      "description": "Acción de fila: activar sesión.",
+      "html": "<button class=\"ds-icon-btn ds-icon-success\" title=\"Activar\" aria-label=\"Activar alumno-01\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"currentColor\"><path d=\"M2.5 2.5l7 3.5-7 3.5V2.5z\"/></svg></button>",
+      "css": ".ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: none; border-radius: 6px; cursor: pointer; transition: background .15s, transform .1s; flex-shrink: 0; } .ds-icon-btn:active { transform: scale(.9); } .ds-icon-btn:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; } .ds-icon-success { background: rgba(34,197,94,.12); color: #4ade80; } .ds-icon-success:hover { background: rgba(34,197,94,.22); }"
+    },
+    {
+      "name": "Badge — Running",
+      "kind": "chip",
+      "refersTo": "badge-running",
+      "description": "Indicador de estado de contenedor activo.",
+      "html": "<span class=\"ds-badge ds-badge-running\"><span class=\"ds-dot\"></span>running</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .55rem; border-radius: 20px; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; } .ds-badge-running { background: rgba(34,197,94,.1); color: #4ade80; border: 1px solid rgba(34,197,94,.25); } .ds-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: #4ade80; animation: ds-pulse 2.2s ease-in-out infinite; } @keyframes ds-pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: .35; } }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Contenedor de sección del dashboard.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card-title\">Nueva sesión</p><p>Contenido de la card</p></div>",
+      "css": ".ds-card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 1.4rem 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,.4), 0 1px 4px rgba(0,0,0,.2); } .ds-card-title { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: #94a3b8; margin-bottom: 1.1rem; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de texto de formulario.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"name\">Nombre del aprendiz</label><input class=\"ds-input\" id=\"name\" type=\"text\" placeholder=\"ej. ana, alumno-01\"></div>",
+      "css": ".ds-field { margin-bottom: .9rem; } .ds-label { display: block; font-size: .75rem; font-weight: 500; color: #cbd5e1; margin-bottom: .35rem; } .ds-input { width: 100%; background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: .45rem .7rem; color: #f1f5f9; font-family: system-ui, sans-serif; font-size: .875rem; transition: border-color .15s, box-shadow .15s; caret-color: #3b82f6; } .ds-input::placeholder { color: #94a3b8; } .ds-input:hover { border-color: #475569; } .ds-input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.18); }"
+    },
+    {
+      "name": "Notification — Success",
+      "kind": "custom",
+      "refersTo": "alert-ok",
+      "description": "Feedback de operación exitosa. Auto-oculto a los 4s.",
+      "html": "<div class=\"ds-alert ds-alert-ok\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"currentColor\"><path d=\"M7.5 1a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM6 10.5L3.5 8l1-1L6 8.5l4.5-4.5 1 1L6 10.5z\"/></svg> 3 sesiones creadas.</div>",
+      "css": ".ds-alert { display: flex; align-items: center; gap: .6rem; padding: .65rem 1rem; border-radius: 8px; font-size: .8125rem; border: 1px solid; animation: ds-slide-in .18s ease-out, ds-fade-out .3s ease-in 4s forwards; } .ds-alert-ok { background: rgba(34,197,94,.1); color: #4ade80; border-color: rgba(34,197,94,.25); } @keyframes ds-slide-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } } @keyframes ds-fade-out { to { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; margin-bottom: 0; border-width: 0; overflow: hidden; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Sala de Máquinas",
+    "overview": "dind-lab es una herramienta de trabajo, no una vitrina. El panel vive en dark mode profundo —capas de pizarra oscura que evocan una terminal, una consola de servidor— porque sus usuarios son instructores y aprendices técnicos que reconocen ese lenguaje visual de inmediato. La densidad es funcional: muchas sesiones en pantalla al mismo tiempo, operaciones en un click, feedback instantáneo.\n\nEl color es escaso y semántico. El azul señala acción primaria; el verde, estado saludable; el ámbar, advertencia; el rojo, peligro irreversible. No hay color decorativo. Esta parsimonia hace que un badge verde de 'running' sea visible desde el otro extremo de un aula proyectada.\n\nLa monospace aparece exclusivamente donde hay datos técnicos: slugs, contraseñas, código. En el resto de la interfaz, el sistema sans por defecto del SO mantiene la lectura natural y la legibilidad a distancia.",
+    "keyCharacteristics": [
+      "Dark profundo con capas de superficie diferenciadas (bg → surface → surface-2)",
+      "Color semántico y parco: cada tono comunica un estado, no decoración",
+      "Alta densidad de información sin hacinamiento",
+      "Monospace solo para datos técnicos (slugs, contraseñas)",
+      "Microinteracciones discretas: fade-out de notificaciones, atenuado de botones in-flight"
+    ],
+    "rules": [
+      { "name": "La regla de color único", "body": "El azul primario aparece en un único rol a la vez en cualquier vista: el botón de acción principal, el foco activo, o el link. Su rareza mantiene la jerarquía.", "section": "colors" },
+      { "name": "La regla mono", "body": "La monospace no es una elección estética: aparece exclusivamente en valores que el usuario debe leer y copiar con exactitud. En cualquier otro contexto es el sistema sans.", "section": "typography" },
+      { "name": "La regla superficie-primero", "body": "La profundidad se lee primero en el color de fondo (bg vs surface), no en la sombra. Las sombras refuerzan; no compensan un mal contraste tonal.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do usar los tokens semánticos (--ok-fg, --warn-fg, --err-fg) para cualquier indicador de estado, nunca colores ad-hoc.",
+      "Do usar monospace exclusivamente para valores que el usuario debe leer exactamente: slugs, contraseñas, rutas, IDs.",
+      "Do añadir hx-swap='outerHTML' con target #sessions-body en cualquier operación que cambie el estado de sesiones.",
+      "Do añadir aria-label descriptivo a icon-buttons.",
+      "Do verificar contraste en superficies coloreadas: el texto secundario sobre --surface debe ser al menos 4.5:1."
+    ],
+    "donts": [
+      "Don't usar color primario (--primary, azul) fuera de su rol: acción principal, foco, link activo.",
+      "Don't añadir un nuevo nivel de superficie más claro que --surface-2.",
+      "Don't usar window.confirm() para confirmaciones destructivas.",
+      "Don't servir scripts o estilos desde CDN externos: el lab puede correr sin internet.",
+      "Don't añadir animaciones de entrada a cada elemento de la tabla: solo las notificaciones llevan motion."
+    ]
+  }
+}

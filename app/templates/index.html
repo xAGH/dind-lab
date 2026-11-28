@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dind-lab</title>
+  <script src="/static/htmx.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="whale" aria-hidden="true">🐳</span>
+      <div>
+        <h1>dind-lab</h1>
+        <p class="tagline">Terminales Docker para aprendices</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="session-pill" id="session-count">— sesiones</span>
+      <a href="/logout" class="btn btn-ghost btn-sm logout-btn" title="Cerrar sesión">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+             stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5.5 2H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h2.5"/>
+          <path d="M9 10l3-3-3-3M12 7H5.5"/>
+        </svg>
+        Salir
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div id="notifications" aria-live="polite"></div>
+
+  <div class="controls-grid">
+
+    <section class="card">
+      <h2 class="card-title">Nueva sesión</h2>
+      <form hx-post="/sessions"
+            hx-target="#sessions-body"
+            hx-swap="outerHTML"
+            hx-on::after-request="this.reset()">
+        <div class="field">
+          <label for="name">Nombre del aprendiz <span class="label-opt">(opcional)</span></label>
+          <input type="text" id="name" name="name"
+                 placeholder="ej. ana, alumno-01"
+                 autocomplete="off" spellcheck="false">
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" aria-hidden="true">
+            <path d="M6.5 1v11M1 6.5h11"/>
+          </svg>
+          Crear sesión
+        </button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Crear en masa</h2>
+      <form hx-post="/sessions/bulk"
+            hx-target="#sessions-body"
+            hx-swap="outerHTML"
+            hx-on::after-request="this.reset()">
+        <div class="field-row">
+          <div class="field">
+            <label for="prefix">Prefijo</label>
+            <input type="text" id="prefix" name="prefix"
+                   placeholder="alumno-" required spellcheck="false">
+          </div>
+          <div class="field field-num">
+            <label for="count">Cantidad</label>
+            <input type="number" id="count" name="count"
+                   min="1" max="100" value="10" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-secondary">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" aria-hidden="true">
+            <path d="M6.5 1v11M1 6.5h11"/>
+          </svg>
+          Crear todas
+        </button>
+      </form>
+    </section>
+
+  </div>
+
+  <section class="card sessions-card">
+    <div class="table-header">
+      <h2 class="card-title" style="margin-bottom:0">Sesiones</h2>
+      <div class="table-header-right">
+        <div id="bulk-bar" hidden class="bulk-bar">
+          <span id="bulk-count" class="bulk-count"></span>
+          <button class="btn btn-sm btn-success-ghost"
+                  hx-post="/sessions/bulk-start"
+                  hx-target="#sessions-body"
+                  hx-swap="outerHTML"
+                  hx-vals="js:{slugs: getBulkSlugs()}">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="currentColor" aria-hidden="true">
+              <path d="M2.5 2.5l6 3-6 3V2.5z"/>
+            </svg>
+            Activar
+          </button>
+          <button class="btn btn-sm btn-warn-ghost"
+                  hx-post="/sessions/bulk-stop"
+                  hx-target="#sessions-body"
+                  hx-swap="outerHTML"
+                  hx-vals="js:{slugs: getBulkSlugs()}">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="currentColor" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="8" height="8" rx="1"/>
+            </svg>
+            Apagar
+          </button>
+          <button class="btn btn-sm btn-danger-ghost"
+                  hx-post="/sessions/bulk-delete"
+                  hx-target="#sessions-body"
+                  hx-swap="outerHTML"
+                  hx-vals="js:{slugs: getBulkSlugs()}"
+                  hx-confirm="¿Eliminar las sesiones seleccionadas? Esta acción no se puede deshacer.">
+            <svg width="12" height="13" viewBox="0 0 12 13" fill="none"
+                 stroke="currentColor" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 3h10M4 3V1.5h4V3M2 3l.75 8h6.5L10 3M5 6v3M7 6v3"/>
+            </svg>
+            Eliminar
+          </button>
+        </div>
+        <a href="/sessions/export.csv" class="btn btn-ghost btn-sm" download title="Exportar credenciales como CSV">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+               stroke="currentColor" stroke-width="1.5"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 1v8M4 6l3 3 3-3M2 10v1.5A1.5 1.5 0 0 0 3.5 13h7a1.5 1.5 0 0 0 1.5-1.5V10"/>
+          </svg>
+          Exportar
+        </a>
+        <button class="btn btn-ghost btn-sm"
+                hx-get="/sessions/partial"
+                hx-target="#sessions-body"
+                hx-swap="outerHTML">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+               stroke="currentColor" stroke-width="1.5"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12.5 2A5.5 5.5 0 1 0 13 8.5"/>
+            <path d="M10.5 1.5l2 1-1 2"/>
+          </svg>
+          Actualizar
+        </button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <colgroup>
+          <col class="col-check">
+          <col class="col-slug">
+          <col class="col-status">
+          <col class="col-url">
+          <col class="col-user">
+          <col class="col-pass">
+          <col class="col-actions">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="cell-check">
+              <input type="checkbox" id="check-all" title="Seleccionar todo">
+            </th>
+            <th>Slug</th>
+            <th>Estado</th>
+            <th>URL</th>
+            <th>Usuario</th>
+            <th>Contraseña</th>
+            <th></th>
+          </tr>
+        </thead>
+        <!--
+          El <tbody> se carga vía HTMX al cargar la página.
+          OOB swap de un <div> dentro de <table> rompe el DOM — el partial
+          devuelve el <tbody> directamente como destino principal.
+        -->
+        <tbody id="sessions-body"
+               hx-get="/sessions/partial"
+               hx-trigger="load, every 15s"
+               hx-swap="outerHTML">
+          <tr>
+            <td colspan="7" class="loading-cell">
+              <span class="loading-spinner" aria-label="Cargando sesiones…"></span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>

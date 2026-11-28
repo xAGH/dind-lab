@@ -1,0 +1,18 @@
+# Override para desarrollo local (sin Traefik, sin red "public").
+# Uso: docker compose -f docker-compose.yml -f docker-compose.local.yml up -d
+#
+# Monta el código fuente y activa --reload para ver cambios sin rebuild.
+services:
+  app:
+    networks:
+      - default
+    labels:
+      - "traefik.enable=false"
+    volumes:
+      - ./app:/app
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+networks:
+  public:
+    external: false
+    name: dind-lab-local

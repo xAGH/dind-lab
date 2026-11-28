@@ -1,0 +1,40 @@
+services:
+
+  # ── Plano de control ────────────────────────────────────────────────────
+  app:
+    build: ./app
+    image: dind-lab-app:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      # Acceso directo al panel (útil en local sin Traefik)
+      - "8000:8000"
+    volumes:
+      # Necesario para crear/gestionar los contenedores de sesión
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - public
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=public"
+      # Publica el panel en la raíz del dominio configurado
+      - "traefik.http.routers.dind-lab.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.dind-lab.entrypoints=${TRAEFIK_ENTRYPOINT:-web}"
+      - "traefik.http.services.dind-lab.loadbalancer.server.port=8000"
+      # Middleware forwardAuth compartido para todas las sesiones de aprendiz
+      - "traefik.http.middlewares.dind-auth.forwardauth.address=http://app:8000/s/auth"
+      - "traefik.http.middlewares.dind-auth.forwardauth.trustForwardHeader=true"
+
+  # ── Imagen de sesión (sólo build, nunca arranca) ────────────────────────
+  # Permite construir ambas imágenes con un solo `docker compose build`.
+  session:
+    build: ./session-image
+    image: dind-lab-session:latest
+    entrypoint: ["true"]
+    profiles:
+      - session-build  # no arranca con `docker compose up`
+
+networks:
+  public:
+    external: true
