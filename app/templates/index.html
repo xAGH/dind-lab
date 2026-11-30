@@ -33,7 +33,7 @@
   </div>
 </header>
 
-<main>
+<main hx-disabled-elt="button.btn, .icon-btn, .field input">
 
   <div id="notifications" aria-live="polite"></div>
 
@@ -188,7 +188,8 @@
         <tbody id="sessions-body"
                hx-get="/sessions/partial"
                hx-trigger="load, every 15s"
-               hx-swap="outerHTML">
+               hx-swap="outerHTML"
+               hx-disabled-elt="this">
           <tr>
             <td colspan="7" class="loading-cell">
               <span class="loading-spinner" aria-label="Cargando sesiones…"></span>

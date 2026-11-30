@@ -48,6 +48,29 @@
 
   document.body.addEventListener('htmx:afterSettle', initCheckboxes);
 
+  // Table busy veil — shown while a mutation (or manual refresh) updates the
+  // table, so the pending state is visible even when the spinner lives on a
+  // button far from the table (create, bulk, delete). The 15s background poll
+  // and the initial load fire from #sessions-body itself, so they're excluded.
+  function fromPoll(evt) {
+    return (evt.detail.elt && evt.detail.elt.id === 'sessions-body');
+  }
+  function sessionsCard() {
+    return document.querySelector('.sessions-card');
+  }
+  document.body.addEventListener('htmx:beforeRequest', function (evt) {
+    if (fromPoll(evt)) return;
+    const path = evt.detail.requestConfig?.path || '';
+    if (path.startsWith('/sessions')) sessionsCard()?.classList.add('is-busy');
+  });
+  ['htmx:afterRequest', 'htmx:responseError', 'htmx:sendError', 'htmx:timeout']
+    .forEach(function (ev) {
+      document.body.addEventListener(ev, function (evt) {
+        if (fromPoll(evt)) return;
+        sessionsCard()?.classList.remove('is-busy');
+      });
+    });
+
   document.body.addEventListener('htmx:beforeRequest', function (evt) {
     const path = evt.detail.requestConfig?.path || '';
     if (path === '/sessions/bulk-delete' || path === '/sessions/bulk-stop') {

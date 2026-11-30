@@ -739,7 +739,8 @@ tbody td {
   .alert { animation: none; }
   .icon-btn.htmx-request::after,
   .btn.htmx-request::before,
-  form.htmx-request button[type="submit"]::before { animation: none; }
+  form.htmx-request button[type="submit"]::before,
+  .sessions-card.is-busy .table-wrap::after { animation: none; }
 }
 
 /* ── HTMX action spinners ─────────────────────────────────────────────── */
@@ -786,6 +787,46 @@ form.htmx-request button[type="submit"]::before {
   border-radius: 50%;
   animation: spin .6s linear infinite;
   flex-shrink: 0;
+}
+
+/* Genuine disabled state while a request is in flight (hx-disabled-elt).
+   htmx sets the real `disabled` attribute and removes it on settle, so the
+   whole action surface locks during any mutation — no racing a second op
+   against the shared #sessions-body swap. The control that fired keeps full
+   opacity so its own spinner stays legible; the rest read as inert. */
+button.btn:disabled,
+.icon-btn:disabled { cursor: not-allowed; }
+button.btn:disabled:not(.htmx-request),
+.icon-btn:disabled:not(.htmx-request) { opacity: .4; }
+/* The acting form submit carries htmx-request on the <form>, not the button,
+   so keep it bright too — its ::before spinner must stay legible. */
+form.htmx-request button[type="submit"]:disabled { opacity: 1; }
+.field input:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Table busy veil: for mutations whose spinner sits far from the table
+   (create, bulk, delete, manual refresh), dim the table and show a spinner
+   so the pending state is visible where the result will land. Toggled from
+   app.js; the 15s background poll never sets it. */
+.sessions-card { position: relative; }
+.table-wrap { position: relative; }
+.sessions-card.is-busy table {
+  opacity: .4;
+  pointer-events: none;
+  transition: opacity .15s ease;
+}
+.sessions-card.is-busy .table-wrap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin .65s linear infinite;
+  pointer-events: none;
 }
 
 /* ── 14. Responsive ───────────────────────────────────────────────────── */
