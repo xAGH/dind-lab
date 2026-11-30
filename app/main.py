@@ -218,7 +218,12 @@ async def session_forwardauth(request: Request):
     if request.session.get("learner_slug") == slug:
         return Response(status_code=200)
 
-    return RedirectResponse(f"/portal?slug={slug}", status_code=302)
+    # Location absoluto al dominio público: la petición de forwardAuth llega con
+    # Host interno (app:8000), así que un redirect relativo resolvería contra ese
+    # host y el navegador acabaría en http://app:8000/portal (inaccesible).
+    return RedirectResponse(
+        f"https://{config.DOMAIN}/portal?slug={slug}", status_code=302
+    )
 
 
 @app.get("/portal", response_class=HTMLResponse)
