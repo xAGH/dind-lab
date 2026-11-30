@@ -737,11 +737,56 @@ tbody td {
   .loading-spinner { animation: none; border-top-color: var(--primary); }
   .badge-running .dot { animation: none; }
   .alert { animation: none; }
+  .icon-btn.htmx-request::after,
+  .btn.htmx-request::before,
+  form.htmx-request button[type="submit"]::before { animation: none; }
 }
 
-/* HTMX in-flight dimming */
-.htmx-request .btn,
-.htmx-request .icon-btn { opacity: .55; pointer-events: none; }
+/* ── HTMX action spinners ─────────────────────────────────────────────── */
+/* The control that fired the request shows a spinner in place of its icon
+   and is disabled while the request is in flight. Covers direct-trigger
+   buttons (icon-btn / btn with hx-*) and form submits (form.htmx-request).
+   Selectors match the triggering element itself, so the 15s table polling
+   never flashes the row buttons. */
+.btn.htmx-request,
+.icon-btn.htmx-request,
+form.htmx-request button[type="submit"] {
+  position: relative;
+  pointer-events: none;
+}
+
+/* Hide the button's own glyph while loading */
+.btn.htmx-request > svg,
+.icon-btn.htmx-request > svg,
+form.htmx-request button[type="submit"] > svg { display: none; }
+
+/* Icon buttons: spinner centered in the 28×28 box */
+.icon-btn.htmx-request::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+}
+
+/* Text buttons: spinner before the label (flex gap handles spacing) */
+.btn.htmx-request::before,
+form.htmx-request button[type="submit"]::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+  flex-shrink: 0;
+}
 
 /* ── 14. Responsive ───────────────────────────────────────────────────── */
 @media (max-width: 860px) {
